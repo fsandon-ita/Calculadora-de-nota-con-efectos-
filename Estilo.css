@@ -1,0 +1,290 @@
+/* 🎨 ==================== VARIABLES DE COLOR BASE ==================== */
+:root {
+  --fondo: #0d1b2a;
+  --secundario: #1b263b;
+  --acento: #415a77;
+  --texto: #e0e1dd;
+  --exito: #81b29a;
+  --error: #e07a5f;
+}
+
+/* ==================== ESTILO GENERAL ==================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(-45deg, #0d1b2a, #1b263b, #415a77, #778da9);
+  background-size: 400% 400%;
+  animation: moverFondo 12s ease infinite;
+  color: var(--texto);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+  transition: background-color 0.8s ease, background 0.8s ease, color 0.8s ease;
+}
+
+@keyframes moverFondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==================== TEMAS COMPLETOS ==================== */
+body.tema-verde {
+  background: linear-gradient(135deg, #0d3922, #2e8b57, #3cb371);
+  background-size: 400% 400%;
+  animation: moverFondo 10s ease infinite;
+  color: #eaf7ec;
+}
+
+body.tema-verde .Calculadora,
+body.tema-verde #pantalla-inicio {
+  background-color: rgba(20, 60, 40, 0.95);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+body.tema-verde input {
+  background-color: #184f38;
+  border-color: #50c878;
+  color: #eaf7ec;
+}
+
+body.tema-verde button {
+  background-color: #3cb371;
+  color: #eaf7ec;
+}
+body.tema-verde button:hover {
+  background-color: #6fd38f;
+}
+body.tema-verde button:active {
+  background-color: #2e8b57;
+}
+
+body.tema-rojo {
+  background: linear-gradient(135deg, #5c0000, #8b1a1a, #b22222);
+  background-size: 400% 400%;
+  animation: moverFondo 10s ease infinite;
+  color: #fdecea;
+}
+
+body.tema-rojo .Calculadora,
+body.tema-rojo #pantalla-inicio {
+  background-color: rgba(70, 10, 10, 0.95);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+body.tema-rojo input {
+  background-color: #641414;
+  border-color: #e07a5f;
+  color: #fdecea;
+}
+
+body.tema-rojo button {
+  background-color: #b22222;
+  color: #fdecea;
+}
+body.tema-rojo button:hover {
+  background-color: #d14242;
+}
+body.tema-rojo button:active {
+  background-color: #8b1a1a;
+}
+
+/* ==================== TEXTOS Y TITULOS ==================== */
+h1 {
+  color: var(--acento);
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+p {
+  max-width: 450px;
+  text-align: center;
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+}
+
+/* ==================== PANTALLA DE INICIO ==================== */
+#pantalla-inicio {
+  background: rgba(27, 38, 59, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  padding: 3rem 2rem;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 1.2s ease forwards;
+  transition: all 0.4s ease;
+}
+
+#pantalla-inicio h1 {
+  font-size: 2.2rem;
+  color: #99c1de;
+}
+
+#pantalla-inicio .descripcion {
+  color: #c8d3df;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+#pantalla-inicio button {
+  margin-top: 2rem;
+  background-color: var(--acento);
+  color: var(--texto);
+  border: none;
+  padding: 0.9em 2em;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#pantalla-inicio button:hover {
+  background-color: var(--exito);
+  transform: scale(1.08);
+}
+
+#pantalla-inicio button:active {
+  background-color: var(--error);
+  transform: scale(0.95);
+}
+
+/* ==================== CALCULADORA ==================== */
+.Calculadora {
+  background-color: var(--secundario);
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  padding: 2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+  transition: all 0.4s ease;
+  margin-top: 2rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== TRANSICIÓN ENTRE PANTALLAS ==================== */
+.oculto {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: all;
+}
+
+/* ==================== FORMULARIO ==================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+label {
+  text-align: left;
+  font-weight: 500;
+  color: var(--texto);
+}
+
+input {
+  width: 100%;
+  padding: 0.7em;
+  border: 2px solid var(--acento);
+  border-radius: 8px;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--exito);
+  box-shadow: 0 0 10px var(--exito);
+  transform: scale(1.02);
+}
+
+/* ==================== BOTONES ==================== */
+button {
+  background-color: var(--acento);
+  color: var(--texto);
+  border: none;
+  padding: 0.8em 1.5em;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+button:hover {
+  background-color: var(--exito);
+  transform: scale(1.07);
+}
+
+button:active {
+  background-color: var(--error);
+  transform: scale(0.95);
+}
+
+.botones-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: 10px;
+}
+
+/* ==================== RESULTADO ==================== */
+#resultado {
+  margin-top: 1.5rem;
+  font-size: 1.3em;
+  font-weight: 600;
+  color: var(--exito);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+}
+
+#resultado.mostrar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 480px) {
+  #pantalla-inicio,
+  .Calculadora {
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  button {
+    font-size: 0.9rem;
+  }
+}
